@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Galif Gold Calculator</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    .box {
+      background: #222;
+      padding: 25px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+    input, select, button {
+      padding: 10px;
+      margin: 8px;
+      font-size: 16px;
+      border-radius: 5px;
+      border: none;
+      width: 200px;
+    }
+    button {
+      background: gold;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    h1 {
+      color: gold;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Galif Gold Calculator</h1>
+
+<div class="box">
+  <input type="number" id="weight" placeholder="Weight (grams)">
+  <br>
+
+  <select id="karat">
+    <option value="1">24K (100%)</option>
+    <option value="0.916">22K (91.6%)</option>
+    <option value="0.75">18K (75%)</option>
+    <option value="0.585">14K (58.5%)</option>
+  </select>
+  <br>
+
+  <input type="number" id="rate" placeholder="Gold Rate (per gram)">
+  <br>
+
+  <input type="number" id="making" placeholder="Making Charge %">
+  <br>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <h3 id="result"></h3>
+</div>
+
+<script>
+function calculate() {
+  var weight = parseFloat(document.getElementById("weight").value);
+  var karat = parseFloat(document.getElementById("karat").value);
+  var rate = parseFloat(document.getElementById("rate").value);
+  var making = parseFloat(document.getElementById("making").value);
+
+  var pureWeight = weight * karat;
+  var goldValue = pureWeight * rate;
+  var makingCharge = goldValue * (making / 100);
+  var finalPrice = goldValue + makingCharge;
+
+  document.getElementById("result").innerHTML =
+    "Pure Gold: " + pureWeight.toFixed(3) + " g <br>" +
+    "Gold Value: ₹" + goldValue.toFixed(2) + "<br>" +
+    "Making Charge: ₹" + makingCharge.toFixed(2) + "<br>" +
+    "Final Price: ₹" + finalPrice.toFixed(2);
+}
+</script>
+
+</body>
+</html>
